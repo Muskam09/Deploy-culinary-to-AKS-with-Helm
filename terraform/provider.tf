@@ -6,9 +6,9 @@ terraform {
     }
   }
   backend "azurerm" {
-    resource_group_name  = "tfstate-rg"             # Назва РГ для зберігання стану
-    storage_account_name = "tfstatesmachno"         # Унікальна назва вашого Storage Account
-    container_name       = "tfstate"                # Назва контейнера всередині
+    resource_group_name  = "tfstate-rg"        # Назва РГ для зберігання стану
+    storage_account_name = "tfstatesmachno"    # Унікальна назва вашого Storage Account
+    container_name       = "tfstate"           # Назва контейнера всередині
     key                  = "terraform.tfstate" # Назва самого файлу стану
   }
 }

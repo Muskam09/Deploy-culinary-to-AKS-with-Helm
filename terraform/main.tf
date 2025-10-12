@@ -1,5 +1,5 @@
 resource "azurerm_resource_group" "rg" {
-  name = var.resource_group_name
+  name     = var.resource_group_name
   location = var.location
 }
 
@@ -13,7 +13,7 @@ resource "azurerm_container_registry" "acr" {
 }
 
 resource "azurerm_kubernetes_cluster" "aks" {
-  depends_on = [azurerm_resource_group.rg]
+  depends_on          = [azurerm_resource_group.rg]
   location            = azurerm_resource_group.rg.location
   name                = var.cluster_name
   resource_group_name = azurerm_resource_group.rg.name
