@@ -1,0 +1,22 @@
+replicaCount: 1
+
+image:
+  repository: acrsmachno.azurecr.io/backend # Замініть на вау ACR назвуш
+  tag: v1.0.0
+  pullPolicy: IfNotPresent
+
+containerPort: 8000
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Несекретні налаштування для ConfigMap
+config:
+  DJANGO_DEBUG: "True"
+
+ingress:
+  enabled: true
+
+namespace:
+  name: smachno-ns
